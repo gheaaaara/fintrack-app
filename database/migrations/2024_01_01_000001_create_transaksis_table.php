@@ -1,0 +1,29 @@
+<?php
+// database/migrations/2024_01_01_000001_create_transaksis_table.php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('transaksis', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->string('judul');
+            $table->decimal('jumlah', 15, 2);
+            $table->enum('tipe', ['pemasukan', 'pengeluaran']);
+            $table->string('kategori');
+            $table->text('catatan')->nullable();
+            $table->date('tanggal');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('transaksis');
+    }
+};
